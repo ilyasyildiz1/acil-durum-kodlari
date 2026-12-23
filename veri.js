@@ -15,7 +15,7 @@ const KODLAR = [
 {
   id: "mavi", ad: "Mavi Kod", numara: "2222", taslak: false,
   simge: "kalp",
-  kritik: [["3 dk", "Ekibin olay yerine en geç ulaşma süresi", "6.6.1"], ["30:2", "30 göğüs basısı, 2 solunum", "6.4.12.2"]],
+  kritik: [["3 dk", "Ekibin olay yerine en geç ulaşma süresi", "6.6.1"]],
   ozet: "Kalp veya solunum durması",
   prosedur: { kod: "BHK-P09", ad: "Mavi Kod Uygulama Prosedürü", rev: "Rev. 09, 09.02.2025" },
   bilgi: [
