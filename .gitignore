@@ -1,2 +1,4 @@
 .claude/
 .DS_Store
+# Özgün tatbikat videoları yayına gitmez, küçültülmüş halleri video/ klasöründe
+/*.mp4

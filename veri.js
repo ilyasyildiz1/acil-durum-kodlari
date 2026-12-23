@@ -7,6 +7,7 @@
 // MADDE BİÇİMİ: ["metin", "prosedürdeki madde no", "kim yapar"]  (son ikisi isteğe bağlı)
 //   "K" = Acil Durum Kodları Bilgilendirme Kılavuzu (RSK-YRD-131/08)
 // kritik: kodun en üstünde büyük yazılan bilgiler [değer, açıklama, madde no]
+// video: tatbikat videosu. Satır silinirse "Tatbikat videosu" bölümü de kalkar.
 // taslak: true -> "henüz onaylanmadı" uyarısı görünür. Onaylanınca false yapın.
 // Kılavuz ile prosedür çeliştiğinde prosedür esas alınmıştır.
 // Ekipler, unvanlar ve liderler yalnızca görevlendirme klasöründeki toplu listelerden alınır.
@@ -14,6 +15,7 @@
 const KODLAR = [
 {
   id: "mavi", ad: "Mavi Kod", numara: "2222", taslak: false,
+  video: { dosya: "video/mavi.mp4", kapak: "video/mavi.jpg", sure: "3 dk 29 sn", boyut: "25 MB" },
   simge: "kalp",
   kritik: [["3 dk", "Ekibin olay yerine en geç ulaşma süresi", "6.6.1"]],
   ozet: "Kalp veya solunum durması",
@@ -183,6 +185,7 @@ const KODLAR = [
 },
 {
   id: "beyaz", ad: "Beyaz Kod", numara: "1111", taslak: false,
+  video: { dosya: "video/beyaz.mp4", kapak: "video/beyaz.jpg", sure: "3 dk 28 sn", boyut: "22 MB" },
   simge: "kalkan",
   kritik: [["113", "Olaydan sonra Sağlık Bakanlığı’na bildirim hattı", "4.6"]],
   ozet: "Çalışana saldırı, ciddi kavga veya tartışma",
@@ -280,6 +283,7 @@ const KODLAR = [
 },
 {
   id: "pembe", ad: "Pembe Kod", numara: "3333", taslak: false,
+  video: { dosya: "video/pembe.mp4", kapak: "video/pembe.jpg", sure: "4 dk 58 sn", boyut: "36 MB" },
   simge: "bebek",
   kritik: [["5 dk", "İlk 5 dakikada tüm katlar aranır", "6.2.2.4"], ["20 dk", "Asansörler ilk 20 dakika giriş katta tutulur", "6.2.7.1"]],
   ozet: "Bebek veya çocuğun kaçırılması, kaybolması",

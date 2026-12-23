@@ -126,13 +126,16 @@ a.sat:hover{background:var(--tint)}
 [data-tema=koyu] .pembe{--c:#d9809f;--on:#2b0615;--tint:#43202f}
 [data-tema=acik]{color-scheme:light}
 .takim{font-size:23px;margin-top:30px}.sec+.takim{margin-top:18px}
+.video{display:block;width:100%;max-width:420px;max-height:75vh;aspect-ratio:9/16;object-fit:contain;margin:0 auto 14px;background:#000;border-radius:14px}
 </style></head>
 <body><div id="app"></div>
 <script src="veri.js"></script>
 <script>
 const app=document.getElementById("app");
 const e=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const BOLUM=[["Bilgilendirme","Tanım, kapsam ve formlar","bilgi"],["Kod nasıl verilir","Aranacak numara, söylenecekler, anons","kodVerme"],["Ekip ve görevleri","Kişiye dokunun, ne yapacağını görün"],["Olay akışı","Kim, hangi sırayla, ne yapar","akis"],["Kritik noktalar","Mutlaka bilinmesi gerekenler","onemli"]];
+const BOLUM=[["Bilgilendirme","Tanım, kapsam ve formlar","bilgi"],["Kod nasıl verilir","Aranacak numara, söylenecekler, anons","kodVerme"],["Ekip ve görevleri","Kişiye dokunun, ne yapacağını görün"],["Olay akışı","Kim, hangi sırayla, ne yapar","akis"],["Kritik noktalar","Mutlaka bilinmesi gerekenler","onemli"],["Tatbikat videosu","Eğitim amaçlı, internet gerekir"]];
+const bolumler=k=>k.video?BOLUM:BOLUM.slice(0,5);
+const video=k=>`<video class="video" controls playsinline preload="none" poster="${e(k.video.kapak)}" src="${e(k.video.dosya)}" aria-label="${e(k.ad)} tatbikat videosu"></video><p class="kisi">Süre ${e(k.video.sure)}, yaklaşık ${e(k.video.boyut)}. Wi-Fi ile izlemeniz önerilir.</p>`;
 const SAAT={ic:"Mesai saatleri içinde",dis:"Mesai saatleri dışında"};
 const mad=m=>!m?"":m==="K"?"Kılavuz":m==="G"?"Görevlendirme":"Madde "+m;
 const link=(i,ic,href)=>`<li><a class="sat" href="${href}"><span class="no">${i+1}</span><span>${ic}</span><span class="ok" aria-hidden="true">›</span></a></li>`;
@@ -164,12 +167,12 @@ function ciz(){
   if(p){
    const yol=`${kok}/kisi/${g}/${s}/`;
    h=sayfa(k,`${kok}/3/${g}/${s}`,"Ekip",`<h2>${e(p.unvan)}</h2><div class="kutu isim">${isim(p,t)}${p.telefon?`<span>Telefon: ${e(p.telefon)}</span>`:""}</div>${p.not?`<p class="kutu uyari">${e(p.not)}</p>`:""}<p class="kisi">${e(k.ekipler[g].ad)}, ${takimlar(k)[t]?e(takimlar(k)[t])+", ":""}${SAAT[s].toLocaleLowerCase("tr")}</p>${gruplar(p.gorevler.map(x=>k.gorevler[x]),true)}<div class="alt">${n>0?`<a href="${yol+(n-1)}/${t}">‹ Önceki kişi</a>`:""}${n<ids.length-1?`<a class="ileri" href="${yol+(n+1)}/${t}">Sonraki kişi ›</a>`:""}</div>`);
-  }else if(no>=1&&no<=5){
-   const ic=no===3?ekip(k,g,s):gruplar(k[BOLUM[no-1][2]],no===2||no===4);
-   h=sayfa(k,kok,e(k.ad),`<h2>${no}. ${BOLUM[no-1][0]}</h2>${no===4?kritik(k):""}${ic}<div class="alt">${no>1?`<a href="${kok}/${no-1}">‹ ${BOLUM[no-2][0]}</a>`:""}${no<5?`<a class="ileri" href="${kok}/${no+1}">${BOLUM[no][0]} ›</a>`:""}</div>`);
-  }else h=sayfa(k,"#/","Tüm kodlar",`<h2>${e(k.ozet)}</h2>${kritik(k)}${liste(BOLUM.map((x,i)=>link(i,`<strong>${x[0]}</strong><small>${x[1]}</small>`,`${kok}/${i+1}`)))}`);
+  }else if(no>=1&&no<=bolumler(k).length){
+   const ic=no===6?video(k):no===3?ekip(k,g,s):gruplar(k[BOLUM[no-1][2]],no===2||no===4);
+   h=sayfa(k,kok,e(k.ad),`<h2>${no}. ${BOLUM[no-1][0]}</h2>${no===4?kritik(k):""}${ic}<div class="alt">${no>1?`<a href="${kok}/${no-1}">‹ ${BOLUM[no-2][0]}</a>`:""}${no<bolumler(k).length?`<a class="ileri" href="${kok}/${no+1}">${BOLUM[no][0]} ›</a>`:""}</div>`);
+  }else h=sayfa(k,"#/","Tüm kodlar",`<h2>${e(k.ozet)}</h2>${kritik(k)}${liste(bolumler(k).map((x,i)=>link(i,`<strong>${x[0]}</strong><small>${x[1]}</small>`,`${kok}/${i+1}`)))}`);
  }
- app.innerHTML=h;document.title=(k?k.ad+" | ":"")+"Acil Durum Kodları";scrollTo(0,0);
+ app.querySelector("video")?.pause();app.innerHTML=h;document.title=(k?k.ad+" | ":"")+"Acil Durum Kodları";scrollTo(0,0);
 }
 addEventListener("hashchange",()=>{ciz();app.querySelector("h1").focus({preventScroll:true})});ciz();
 app.addEventListener("click",o=>{if(!o.target.closest(".tema"))return;try{localStorage.setItem("tema",document.documentElement.dataset.tema==="koyu"?"acik":"koyu")}catch{}temaUygula();app.querySelector(".tema").outerHTML=temaDugme();app.querySelector(".tema").focus()});
