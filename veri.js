@@ -12,7 +12,7 @@
 // Görevlerin içeriği (ne yapacakları) prosedürden ve kılavuzdan gelir.
 const KODLAR = [
 {
-  id: "mavi", ad: "Mavi Kod", numara: "2222", taslak: true,
+  id: "mavi", ad: "Mavi Kod", numara: "2222", taslak: false,
   ozet: "Kalp veya solunum durması",
   prosedur: { kod: "BHK-P09", ad: "Mavi Kod Uygulama Prosedürü", rev: "Rev. 09, 09.02.2025" },
   bilgi: [
@@ -177,7 +177,7 @@ const KODLAR = [
   ]
 },
 {
-  id: "beyaz", ad: "Beyaz Kod", numara: "1111", taslak: true,
+  id: "beyaz", ad: "Beyaz Kod", numara: "1111", taslak: false,
   ozet: "Çalışana saldırı, ciddi kavga veya tartışma",
   prosedur: { kod: "BHK-P37", ad: "Çalışan Hakları ve Güvenliği Birimi İşleyiş Prosedürü", rev: "Rev. 07, 14.01.2026" },
   bilgi: [
@@ -272,7 +272,7 @@ const KODLAR = [
   ]
 },
 {
-  id: "pembe", ad: "Pembe Kod", numara: "3333", taslak: true,
+  id: "pembe", ad: "Pembe Kod", numara: "3333", taslak: false,
   ozet: "Bebek veya çocuğun kaçırılması, kaybolması",
   prosedur: { kod: "BHK-P42", ad: "Bebek-Çocuk Güvenliğinin Sağlanması (Pembe Kod) Prosedürü", rev: "Rev. 04, 14.01.2026" },
   bilgi: [
