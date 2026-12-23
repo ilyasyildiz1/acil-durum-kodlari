@@ -6,6 +6,7 @@
 //   Görev bir kez yazılır, bulunduğu bütün ekip listelerinde görünür.
 // MADDE BİÇİMİ: ["metin", "prosedürdeki madde no", "kim yapar"]  (son ikisi isteğe bağlı)
 //   "K" = Acil Durum Kodları Bilgilendirme Kılavuzu (RSK-YRD-131/08)
+// kritik: kodun en üstünde büyük yazılan bilgiler [değer, açıklama, madde no]
 // taslak: true -> "henüz onaylanmadı" uyarısı görünür. Onaylanınca false yapın.
 // Kılavuz ile prosedür çeliştiğinde prosedür esas alınmıştır.
 // Ekipler, unvanlar ve liderler yalnızca görevlendirme klasöründeki toplu listelerden alınır.
@@ -13,6 +14,8 @@
 const KODLAR = [
 {
   id: "mavi", ad: "Mavi Kod", numara: "2222", taslak: false,
+  simge: "kalp",
+  kritik: [["3 dk", "Ekibin olay yerine en geç ulaşma süresi", "6.6.1"], ["30:2", "30 göğüs basısı, 2 solunum", "6.4.12.2"]],
   ozet: "Kalp veya solunum durması",
   prosedur: { kod: "BHK-P09", ad: "Mavi Kod Uygulama Prosedürü", rev: "Rev. 09, 09.02.2025" },
   bilgi: [
@@ -178,6 +181,8 @@ const KODLAR = [
 },
 {
   id: "beyaz", ad: "Beyaz Kod", numara: "1111", taslak: false,
+  simge: "kalkan",
+  kritik: [["113", "Olaydan sonra Sağlık Bakanlığı’na bildirim hattı", "4.6"]],
   ozet: "Çalışana saldırı, ciddi kavga veya tartışma",
   prosedur: { kod: "BHK-P37", ad: "Çalışan Hakları ve Güvenliği Birimi İşleyiş Prosedürü", rev: "Rev. 07, 14.01.2026" },
   bilgi: [
@@ -273,6 +278,8 @@ const KODLAR = [
 },
 {
   id: "pembe", ad: "Pembe Kod", numara: "3333", taslak: false,
+  simge: "bebek",
+  kritik: [["5 dk", "İlk 5 dakikada tüm katlar aranır", "6.2.2.4"], ["20 dk", "Asansörler ilk 20 dakika giriş katta tutulur", "6.2.7.1"]],
   ozet: "Bebek veya çocuğun kaçırılması, kaybolması",
   prosedur: { kod: "BHK-P42", ad: "Bebek-Çocuk Güvenliğinin Sağlanması (Pembe Kod) Prosedürü", rev: "Rev. 04, 14.01.2026" },
   bilgi: [

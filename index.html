@@ -4,13 +4,31 @@
 <title>Acil Durum Kodları</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#eef1f4">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Mavi, Beyaz ve Pembe Kod: numara, ekip ve yapılacaklar">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Acil Durum Kodları">
+<meta property="og:description" content="Mavi, Beyaz ve Pembe Kod: numara, ekip ve yapılacaklar">
+<meta property="og:url" content="https://ilyasyildiz1.github.io/acil-durum-kodlari/">
+<meta property="og:image" content="https://ilyasyildiz1.github.io/acil-durum-kodlari/onizleme.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+// Görünüm: kişi seçmediyse telefonun ayarına uyar.
+const koyuMu=matchMedia("(prefers-color-scheme: dark)");
+const secim=()=>{try{return localStorage.getItem("tema")}catch{return null}};
+function temaUygula(){const t=secim()||(koyuMu.matches?"koyu":"acik");document.documentElement.dataset.tema=t;document.querySelector('meta[name="theme-color"]').content=t==="koyu"?"#10161c":"#eef1f4";return t}
+temaUygula();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Acil Kodlar">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="simge-180.png">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--ink:#17212b;--soft:#52606d;--line:#d5dce2;--bg:#eef1f4;--c:#17212b;--on:#fff;--tint:#e4e9ed}
+:root{--ink:#17212b;--soft:#52606d;--line:#d5dce2;--bg:#eef1f4;--kart:#fff;--c:#17212b;--on:#fff;--tint:#e4e9ed}
 .mavi{--c:#0b57b7;--on:#fff;--tint:#dfeafa}
 .beyaz{--c:#fff;--on:#17212b;--tint:#e4e9ed}
 .pembe{--c:#f29bbd;--on:#3d0a20;--tint:#fce5ee}
@@ -38,7 +56,7 @@ h1,h2{line-height:1.1;text-wrap:balance;outline:none}
 .taslak{background:#fff0c7;color:#4d3500}
 .taslak .in{padding-block:10px;font-size:16px}
 main h2{font-size:28px;margin:12px 0 20px}
-.liste{list-style:none;padding:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.liste{list-style:none;padding:0;background:var(--kart);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .liste li+li{border-top:1px solid var(--line)}
 .sat{display:flex;gap:18px;align-items:center;padding:18px 20px;min-height:72px}
 a.sat:hover{background:var(--tint)}
@@ -51,7 +69,7 @@ a.sat:hover{background:var(--tint)}
 .kisi{margin:-8px 0 20px;color:var(--soft)}
 .alt{display:flex;justify-content:space-between;gap:12px;margin:24px 0}
 .alt a{padding:14px 22px;border-radius:10px;border:2px solid var(--ink);font-weight:600}
-.alt a.ileri{background:var(--ink);color:#fff;margin-left:auto}
+.alt a.ileri{background:var(--ink);color:var(--bg);margin-left:auto}
 @media(max-width:700px){.kodlar{grid-template-columns:1fr}.kodlar a{padding:22px 24px;gap:8px}.home>header{padding:18px 24px}.sat{padding:16px;gap:14px}.alt a{padding:12px 14px}}
 .grup{font-size:19px;margin:26px 0 10px}
 .liste li>.sat{align-items:flex-start}.liste li>a.sat{align-items:center}
@@ -60,10 +78,10 @@ a.sat:hover{background:var(--tint)}
 .md{flex:none;font-size:15px;color:var(--soft);padding-top:7px;max-width:110px;text-align:right}
 .kim{display:block;font-weight:600}
 .sec{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.sec a{padding:11px 18px;border:2px solid var(--ink);border-radius:10px;font-weight:600;background:#fff}
-.sec a[aria-current]{background:var(--ink);color:#fff}
+.sec a{padding:11px 18px;border:2px solid var(--ink);border-radius:10px;font-weight:600;background:var(--kart)}
+.sec a[aria-current]{background:var(--ink);color:var(--bg)}
 @media(max-width:700px){.md{max-width:64px;font-size:14px}}
-.kutu{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 14px}
+.kutu{background:var(--kart);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 14px}
 .isim strong{display:block;font-size:20px}.uyari{background:#fff0c7;color:#4d3500}.kisi{margin:0 0 8px}.alt-not{margin-top:18px;font-size:16px}
 @media(max-width:700px){
 .home{min-height:100svh}
@@ -73,6 +91,40 @@ a.sat:hover{background:var(--tint)}
 .liste .nokta~.md{padding-left:24px}
 .sec{flex-wrap:nowrap}.sec a{flex:1;padding:11px 8px;font-size:16px;line-height:1.3;text-align:center;display:grid;place-items:center}
 }
+
+/* Ana ekran kartları */
+.home{padding:0 32px 32px}
+.home>header{padding:28px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.home h1{font-size:clamp(28px,4vw,40px)}.home header p{color:var(--soft)}
+.tema{flex:none;font-family:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--kart);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:10px 14px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.tema svg{width:22px;height:22px}.tema:focus-visible{outline:4px solid #e08a00}
+.kodlar{gap:16px}
+.kodlar a{border-radius:18px;border:1px solid var(--line);padding:28px;justify-content:flex-start;gap:20px}
+.kodlar a.mavi,.kodlar a.pembe{border-color:transparent}
+.kodlar .num{margin-top:auto}
+.simge{flex:none;width:76px;height:76px;border-radius:18px;display:grid;place-items:center;background:var(--sz);color:var(--sy)}
+.simge svg{width:44px;height:44px}
+.mavi{--sz:#fff;--sy:#0b57b7}.beyaz{--sz:#17212b;--sy:#fff}.pembe{--sz:#fdeaf1;--sy:#7a1740}
+/* Kritik bilgi kutusu */
+.kritik{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0 20px}
+.kritik div{display:flex;align-items:center;gap:16px;background:var(--tint);border-radius:14px;padding:14px 18px;line-height:1.35}
+.kritik b{flex:none;min-width:112px;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.kritik small{display:block;font-size:15px;color:var(--soft)}
+@media(max-width:700px){
+.home{padding:0 16px 16px}.home>header{padding:16px 0 14px}
+.kodlar{gap:12px}
+.kodlar a{display:grid;grid-template-columns:auto 1fr;align-content:center;gap:4px 16px;padding:16px 18px}
+.kodlar h2{font-size:28px}.kodlar p{line-height:1.35}
+.simge{width:60px;height:60px;border-radius:15px}.simge svg{width:36px;height:36px}
+.kodlar .num{grid-column:2;margin-top:4px;font-size:48px}
+.tema span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+/* Karanlık görünüm */
+[data-tema=koyu]{color-scheme:dark;--ink:#e8edf2;--soft:#a9b5c0;--line:#33404c;--bg:#10161c;--kart:#1a232c}
+[data-tema=koyu] .mavi{--c:#1656a8;--tint:#16304f}
+[data-tema=koyu] .beyaz{--c:#e8edf2;--tint:#27323d}
+[data-tema=koyu] .pembe{--c:#d9809f;--on:#2b0615;--tint:#43202f}
+[data-tema=acik]{color-scheme:light}
 </style></head>
 <body><div id="app"></div>
 <script src="veri.js"></script>
@@ -86,7 +138,14 @@ const link=(i,ic,href)=>`<li><a class="sat" href="${href}"><span class="no">${i+
 const liste=a=>`<ol class="liste">${a.join("")}</ol>`;
 // Gruplu maddeler; sirali ise numara gruplar arasında devam eder.
 function gruplar(gs,sirali){let n=0;return gs.map(g=>`<h3 class="grup">${e(g.baslik)}${g.madde?` <small class="md">${e(mad(g.madde))}</small>`:""}</h3>${liste(g.maddeler.map(([t,m,kim])=>`<li><div class="sat">${sirali?`<span class="no">${++n}</span>`:'<span class="nokta"></span>'}<span>${kim?`<span class="kim">${e(kim)}</span>`:""}${e(t)}</span>${m?`<span class="md">${e(mad(m))}</span>`:""}</div></li>`))}`).join("")}
-function ana(){return `<div class="home"><header><h1 tabindex="-1">Acil Durum Kodları</h1><p>Bilgi almak istediğiniz koda dokunun.</p></header><div class="kodlar">${KODLAR.map(k=>`<a class="${k.id}" href="#/${k.id}"><div><h2>${e(k.ad)}</h2><p>${e(k.ozet)}</p></div><span class="num">${e(k.numara)}</span></a>`).join("")}</div></div>`}
+const CIZGI={kalp:'<path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572"/><path d="M3 13h2l2 3l2 -6l1 3h3"/>',
+kalkan:'<path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M12 8v5"/><path d="M12 16v.01"/>',
+bebek:'<circle cx="8" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6"/><path d="M6 9h14"/><path d="M9 17l1 -3"/><path d="M16 14l1 3"/>',
+ay:'<path d="M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9"/>',gunes:'<circle cx="12" cy="12" r="4"/><path d="M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7 .7M18.4 5.6l-.7 .7M17.7 17.7l.7 .7M6.3 17.7l-.7 .7"/>'};
+const svg=x=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CIZGI[x]}</svg>`;
+const kritik=k=>`<div class="kritik">${k.kritik.map(([d,t,m])=>`<div><b>${e(d)}</b><span>${e(t)}<small>${e(mad(m))}</small></span></div>`).join("")}</div>`;
+const temaDugme=()=>{const koyu=document.documentElement.dataset.tema==="koyu";return `<button class="tema" type="button">${svg(koyu?"gunes":"ay")}<span>${koyu?"Aydınlık görünüm":"Karanlık görünüm"}</span></button>`};
+function ana(){return `<div class="home"><header><div><p>Acil Durum Kodları</p><h1 tabindex="-1">Hangi durum var?</h1></div>${temaDugme()}</header><div class="kodlar">${KODLAR.map(k=>`<a class="${k.id}" href="#/${k.id}"><span class="simge">${svg(k.simge)}</span><div><h2>${e(k.ad)}</h2><p>${e(k.ozet)}</p></div><span class="num">${e(k.numara)}</span></a>`).join("")}</div></div>`}
 function sayfa(k,geri,geriAd,ic){return `<div class="${k.id}"><div class="top"><div class="in"><nav><a href="${geri}">‹ ${geriAd}</a>${geri==="#/"?"":'<a href="#/">Tüm kodlar</a>'}</nav><div class="baslik"><h1 tabindex="-1">${e(k.ad)}</h1><b>${e(k.numara)}</b></div><p class="pros"><strong>${e(k.prosedur.kod)}</strong> ${e(k.prosedur.ad)}<br><small>${e(k.prosedur.rev)}</small></p></div></div>${k.taslak?'<div class="taslak"><div class="in">Prosedürden özetlendi, henüz onaylanmadı. Esas olan prosedürün kendisidir.</div></div>':""}<main class="in">${ic}</main></div>`}
 const isimler=p=>!p.isim?'<strong class="bos">İsim girilecek</strong>':p.isim2?`<strong>1. Ekip: ${e(p.isim)}</strong><strong>2. Ekip: ${e(p.isim2)}</strong>`:`<strong>${e(p.isim)}</strong>`;
 function ekip(k,g,s){
@@ -105,11 +164,13 @@ function ciz(){
    h=sayfa(k,`${kok}/3/${g}/${s}`,"Ekip",`<h2>${e(p.unvan)}</h2><div class="kutu isim">${isimler(p)}${p.telefon?`<span>Telefon: ${e(p.telefon)}</span>`:""}</div>${p.not?`<p class="kutu uyari">${e(p.not)}</p>`:""}<p class="kisi">${e(k.ekipler[g].ad)}, ${SAAT[s].toLocaleLowerCase("tr")}</p>${gruplar(p.gorevler.map(x=>k.gorevler[x]),true)}<div class="alt">${n>0?`<a href="${yol+(n-1)}">‹ Önceki kişi</a>`:""}${n<ids.length-1?`<a class="ileri" href="${yol+(n+1)}">Sonraki kişi ›</a>`:""}</div>`);
   }else if(no>=1&&no<=5){
    const ic=no===3?ekip(k,g,s):gruplar(k[BOLUM[no-1][2]],no===2||no===4);
-   h=sayfa(k,kok,e(k.ad),`<h2>${no}. ${BOLUM[no-1][0]}</h2>${ic}<div class="alt">${no>1?`<a href="${kok}/${no-1}">‹ ${BOLUM[no-2][0]}</a>`:""}${no<5?`<a class="ileri" href="${kok}/${no+1}">${BOLUM[no][0]} ›</a>`:""}</div>`);
-  }else h=sayfa(k,"#/","Tüm kodlar",`<h2>${e(k.ozet)}</h2>${liste(BOLUM.map((x,i)=>link(i,`<strong>${x[0]}</strong><small>${x[1]}</small>`,`${kok}/${i+1}`)))}`);
+   h=sayfa(k,kok,e(k.ad),`<h2>${no}. ${BOLUM[no-1][0]}</h2>${no===4?kritik(k):""}${ic}<div class="alt">${no>1?`<a href="${kok}/${no-1}">‹ ${BOLUM[no-2][0]}</a>`:""}${no<5?`<a class="ileri" href="${kok}/${no+1}">${BOLUM[no][0]} ›</a>`:""}</div>`);
+  }else h=sayfa(k,"#/","Tüm kodlar",`<h2>${e(k.ozet)}</h2>${kritik(k)}${liste(BOLUM.map((x,i)=>link(i,`<strong>${x[0]}</strong><small>${x[1]}</small>`,`${kok}/${i+1}`)))}`);
  }
  app.innerHTML=h;document.title=(k?k.ad+" | ":"")+"Acil Durum Kodları";scrollTo(0,0);
 }
 addEventListener("hashchange",()=>{ciz();app.querySelector("h1").focus({preventScroll:true})});ciz();
+app.addEventListener("click",o=>{if(!o.target.closest(".tema"))return;try{localStorage.setItem("tema",document.documentElement.dataset.tema==="koyu"?"acik":"koyu")}catch{}temaUygula();app.querySelector(".tema").outerHTML=temaDugme();app.querySelector(".tema").focus()});
+koyuMu.addEventListener("change",()=>{temaUygula();const d=app.querySelector(".tema");if(d)d.outerHTML=temaDugme()});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
