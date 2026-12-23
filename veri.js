@@ -66,6 +66,8 @@ const KODLAR = [
     teknikGece: { unvan: "Teknik Hizmetler", isim: "Nöbetçi teknik hizmetler görevlisi", telefon: "", gorevler: ["tanimsiz"] }
   },
   gorevlendirme: "GÖR-2026-559, 01.08.2026",
+  // Her liste önce 1. Ekip, sonra yedek ekip olarak ayrı gösterilir (isim ve isim2). isim2 yoksa iki ekipte de isim görünür.
+  takimlar: ["1. Ekip", "2. Ekip (yedek)"],
   digerUyeler: "Abdurrahman Balcı, Adem Yılmaz, Ahmet Can Çelik, Ahmet Çokyeter, Ali Rıza Erbay, Alper Özdemir, Bahar Nilay Özkurt, Büşra Kıvrak, Büşra Üzen, Can Temiz, Ceyda Güdel, Demet Değirmenci, Elham Mokhtari, Emre Aksakal, Esat Mahmut Ergün, Esra Topçuoğlu, Eyyüp Aygül, Fırat Olgaç, Gizem Çil, Gökhan Baytürk, Gülşah Aydın, Hamidenur Öksüz, Harun Akkuş, Hatice Büyükgöze, Hilal Koç, İrem Önder, Kaan Ardil, Kürşat Güneysu, Mehmet Uygun, Mesut Ali Gençdur, Murat Şimşek, Mustafa Altuntop, Mustafa Yaşan, Nihat Kılıç, Nuray Mısırlıoğlu, Oğuzhan Demir, Oğuz Ertan Kaynarca, Oktay Ertaş, Sedanur Coşkuner, Shahram Baradaranhosseini, Sibel Bağcı, Sümeyye İrdem, Yaren Çebi, Yusuf Danış",
   ekipler: [
     { ad: "Mavi Kod 1 (erişkin)",

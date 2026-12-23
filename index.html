@@ -125,6 +125,7 @@ a.sat:hover{background:var(--tint)}
 [data-tema=koyu] .beyaz{--c:#e8edf2;--tint:#27323d}
 [data-tema=koyu] .pembe{--c:#d9809f;--on:#2b0615;--tint:#43202f}
 [data-tema=acik]{color-scheme:light}
+.takim{font-size:23px;margin-top:30px}.sec+.takim{margin-top:18px}
 </style></head>
 <body><div id="app"></div>
 <script src="veri.js"></script>
@@ -147,21 +148,22 @@ const kritik=k=>`<div class="kritik">${k.kritik.map(([d,t,m])=>`<div><b>${e(d)}<
 const temaDugme=()=>{const koyu=document.documentElement.dataset.tema==="koyu";return `<button class="tema" type="button">${svg(koyu?"gunes":"ay")}<span>${koyu?"Aydınlık görünüm":"Karanlık görünüm"}</span></button>`};
 function ana(){return `<div class="home"><header><div><p>Acil Durum Kodları</p><h1 tabindex="-1">Hangi durum var?</h1></div>${temaDugme()}</header><div class="kodlar">${KODLAR.map(k=>`<a class="${k.id}" href="#/${k.id}"><span class="simge">${svg(k.simge)}</span><div><h2>${e(k.ad)}</h2><p>${e(k.ozet)}</p></div><span class="num">${e(k.numara)}</span></a>`).join("")}</div></div>`}
 function sayfa(k,geri,geriAd,ic){return `<div class="${k.id}"><div class="top"><div class="in"><nav><a href="${geri}">‹ ${geriAd}</a>${geri==="#/"?"":'<a href="#/">Tüm kodlar</a>'}</nav><div class="baslik"><h1 tabindex="-1">${e(k.ad)}</h1><b>${e(k.numara)}</b></div><p class="pros"><strong>${e(k.prosedur.kod)}</strong> ${e(k.prosedur.ad)}<br><small>${e(k.prosedur.rev)}</small></p></div></div>${k.taslak?'<div class="taslak"><div class="in">Prosedürden özetlendi, henüz onaylanmadı. Esas olan prosedürün kendisidir.</div></div>':""}<main class="in">${ic}</main></div>`}
-const isimler=p=>!p.isim?'<strong class="bos">İsim girilecek</strong>':p.isim2?`<strong>1. Ekip: ${e(p.isim)}</strong><strong>2. Ekip: ${e(p.isim2)}</strong>`:`<strong>${e(p.isim)}</strong>`;
+const isim=(p,t)=>{const x=t&&p.isim2||p.isim;return x?`<strong>${e(x)}</strong>`:'<strong class="bos">İsim girilecek</strong>'};
+const takimlar=k=>k.takimlar||[""];
 function ekip(k,g,s){
- const kok="#/"+k.id;let n=0;
- return `<nav class="sec" aria-label="Ekip seçimi">${k.ekipler.length>1?k.ekipler.map((x,i)=>`<a href="${kok}/3/${i}/${s}"${i===g?' aria-current="true"':""}>${e(x.ad)}</a>`).join(""):""}</nav><nav class="sec" aria-label="Saat seçimi">${Object.keys(SAAT).map(x=>`<a href="${kok}/3/${g}/${x}"${x===s?' aria-current="true"':""}>${SAAT[x]}</a>`).join("")}</nav>`+k.ekipler[g][s].map(b=>`<h3 class="grup">${e(b.baslik)}</h3>${liste(b.kisiler.map(id=>{const p=k.kisiler[id];return link(n,`<small>${e(p.unvan)}</small>${isimler(p)}`,`${kok}/kisi/${g}/${s}/${n++}`)}))}`).join("")+(k.digerUyeler?`<h3 class="grup">Diğer üyeler (nöbet / çalışma listesine göre)</h3><p class="kutu">${e(k.digerUyeler)}</p>`:"")+`<p class="kisi alt-not">Görevlendirme yazısı: ${e(k.gorevlendirme)}</p>`;
+ const kok="#/"+k.id;
+ return `${k.ekipler.length>1?`<nav class="sec" aria-label="Ekip seçimi">${k.ekipler.map((x,i)=>`<a href="${kok}/3/${i}/${s}"${i===g?' aria-current="true"':""}>${e(x.ad)}</a>`).join("")}</nav>`:""}<nav class="sec" aria-label="Saat seçimi">${Object.keys(SAAT).map(x=>`<a href="${kok}/3/${g}/${x}"${x===s?' aria-current="true"':""}>${SAAT[x]}</a>`).join("")}</nav>`+takimlar(k).map((ad,t)=>{let n=0;return k.ekipler[g][s].map(b=>`<h3 class="grup${ad?" takim":""}">${e(ad?k.ekipler[g].ad.split(" (")[0]+": "+ad:b.baslik)}</h3>${liste(b.kisiler.map(id=>{const p=k.kisiler[id];return link(n,`<small>${e(p.unvan)}</small>${isim(p,t)}`,`${kok}/kisi/${g}/${s}/${n++}/${t}`)}))}`).join("")}).join("")+(k.digerUyeler?`<h3 class="grup">Diğer üyeler (nöbet / çalışma listesine göre)</h3><p class="kutu">${e(k.digerUyeler)}</p>`:"")+`<p class="kisi alt-not">Görevlendirme yazısı: ${e(k.gorevlendirme)}</p>`;
 }
 function ciz(){
- const [id,b,g0,s0,n0]=location.hash.replace(/^#\/?/,"").split("/"),k=KODLAR.find(x=>x.id===id);
+ const [id,b,g0,s0,n0,t0]=location.hash.replace(/^#\/?/,"").split("/"),k=KODLAR.find(x=>x.id===id);
  let h;
  if(!k)h=ana();
  else{
   const kok="#/"+k.id,g=k.ekipler[g0]?+g0:0,s=SAAT[s0]?s0:"ic",no=+b;
-  const ids=k.ekipler[g][s].flatMap(x=>x.kisiler),n=+n0,p=b==="kisi"&&k.kisiler[ids[n]];
+  const ids=k.ekipler[g][s].flatMap(x=>x.kisiler),n=+n0,t=takimlar(k)[t0]?+t0:0,p=b==="kisi"&&k.kisiler[ids[n]];
   if(p){
    const yol=`${kok}/kisi/${g}/${s}/`;
-   h=sayfa(k,`${kok}/3/${g}/${s}`,"Ekip",`<h2>${e(p.unvan)}</h2><div class="kutu isim">${isimler(p)}${p.telefon?`<span>Telefon: ${e(p.telefon)}</span>`:""}</div>${p.not?`<p class="kutu uyari">${e(p.not)}</p>`:""}<p class="kisi">${e(k.ekipler[g].ad)}, ${SAAT[s].toLocaleLowerCase("tr")}</p>${gruplar(p.gorevler.map(x=>k.gorevler[x]),true)}<div class="alt">${n>0?`<a href="${yol+(n-1)}">‹ Önceki kişi</a>`:""}${n<ids.length-1?`<a class="ileri" href="${yol+(n+1)}">Sonraki kişi ›</a>`:""}</div>`);
+   h=sayfa(k,`${kok}/3/${g}/${s}`,"Ekip",`<h2>${e(p.unvan)}</h2><div class="kutu isim">${isim(p,t)}${p.telefon?`<span>Telefon: ${e(p.telefon)}</span>`:""}</div>${p.not?`<p class="kutu uyari">${e(p.not)}</p>`:""}<p class="kisi">${e(k.ekipler[g].ad)}, ${takimlar(k)[t]?e(takimlar(k)[t])+", ":""}${SAAT[s].toLocaleLowerCase("tr")}</p>${gruplar(p.gorevler.map(x=>k.gorevler[x]),true)}<div class="alt">${n>0?`<a href="${yol+(n-1)}/${t}">‹ Önceki kişi</a>`:""}${n<ids.length-1?`<a class="ileri" href="${yol+(n+1)}/${t}">Sonraki kişi ›</a>`:""}</div>`);
   }else if(no>=1&&no<=5){
    const ic=no===3?ekip(k,g,s):gruplar(k[BOLUM[no-1][2]],no===2||no===4);
    h=sayfa(k,kok,e(k.ad),`<h2>${no}. ${BOLUM[no-1][0]}</h2>${no===4?kritik(k):""}${ic}<div class="alt">${no>1?`<a href="${kok}/${no-1}">‹ ${BOLUM[no-2][0]}</a>`:""}${no<5?`<a class="ileri" href="${kok}/${no+1}">${BOLUM[no][0]} ›</a>`:""}</div>`);
